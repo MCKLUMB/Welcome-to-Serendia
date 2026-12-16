@@ -1,0 +1,190 @@
+:root {
+  --bg: #121110;
+  --panel: #1c1a17;
+  --border: #3a332a;
+  --gold: #d4af37;
+  --text: #ece6da;
+  --muted: #a69d8e;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Georgia', serif;
+  background: var(--bg);
+  color: var(--text);
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.topbar {
+  height: 56px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  gap: 16px;
+  z-index: 1000;
+}
+
+.topbar h1 { font-size: 1.15rem; color: var(--gold); letter-spacing: 0.5px; }
+
+.tabs { display: flex; gap: 8px; }
+
+.tab-btn {
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--muted);
+  padding: 6px 12px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.9rem;
+  border-radius: 4px;
+  transition: 0.2s;
+}
+
+.tab-btn:hover, .tab-btn.active {
+  color: var(--gold);
+  border-color: var(--border);
+  background: rgba(212, 175, 55, 0.08);
+}
+
+.coord-helper {
+  font-family: monospace;
+  font-size: 0.8rem;
+  color: var(--muted);
+  background: #0d0c0b;
+  padding: 4px 8px;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+}
+
+main { flex: 1; position: relative; overflow: hidden; }
+
+.view { display: none; width: 100%; height: 100%; }
+.view.active { display: block; }
+
+#map { width: 100%; height: 100%; background: #0e1318; }
+
+/* Painel lateral de detalhes */
+.drawer {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 360px;
+  max-width: calc(100% - 32px);
+  max-height: calc(100% - 32px);
+  background: rgba(28, 26, 23, 0.96);
+  border: 1px solid var(--gold);
+  border-radius: 6px;
+  padding: 20px;
+  overflow-y: auto;
+  z-index: 900;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.7);
+}
+
+.drawer.hidden { display: none; }
+
+#close-drawer {
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+.tag {
+  display: inline-block;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--gold);
+  border: 1px solid var(--gold);
+  padding: 2px 6px;
+  border-radius: 3px;
+  margin-bottom: 8px;
+}
+
+.drawer h2 { font-size: 1.4rem; margin-bottom: 6px; }
+.meta { font-size: 0.85rem; color: var(--muted); margin-bottom: 14px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+#drawer-body p { line-height: 1.6; margin-bottom: 12px; font-size: 0.95rem; }
+
+/* Ícones personalizados no mapa */
+.custom-pin {
+  background: var(--panel);
+  border: 2px solid var(--gold);
+  color: var(--text);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.8);
+}
+
+/* Wiki / Enciclopédia */
+.wiki-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 28px 20px;
+  height: 100%;
+  overflow-y: auto;
+}
+
+.wiki-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 14px;
+}
+
+.wiki-header h2 { color: var(--gold); }
+
+#wiki-search {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 8px 12px;
+  border-radius: 4px;
+  width: 280px;
+  font-family: inherit;
+}
+
+.wiki-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 16px;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 18px;
+}
+
+.card h3 { color: var(--gold); margin-bottom: 4px; }
+.card .sub { font-size: 0.82rem; color: var(--muted); margin-bottom: 10px; }
+.card p { font-size: 0.92rem; line-height: 1.5; }
+.card button {
+  margin-top: 12px;
+  background: transparent;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  padding: 5px 10px;
+  font-size: 0.8rem;
+  cursor: pointer;
+  border-radius: 3px;
+}
+.card button:hover { background: var(--gold); color: var(--bg); }
