@@ -1,26 +1,26 @@
 const WORLD_DATA = {
-  // Dimensões da sua imagem mapa.png (ajuste se mudar a resolução)
   mapConfig: {
     imageUrl: "mapa.png",
     width: 1408,
     height: 768
   },
 
-  // Regiões clicáveis (polígonos no mapa)
   regioes: [
     {
       id: "frondavallis",
       nome: "Vale de Frondavallis",
       casaDominante: "Casa Vingnum",
       cor: "#4caf50",
-      // Lista de pontos [Y, X] formando o contorno da região
-      poligono: [, [310, 880], [210, 960], [150, 910], [180, 820]
+      poligono: [,
+ ,
+ ,
+ ,
+        [180, 820]
       ],
       descricao: "Uma península fértil protegida por braços de água e florestas densas ao sul do continente."
     }
   ],
 
-  // Pontos no mapa: 'cidade', 'vila', 'castelo', 'fortaleza', 'mar'
   locais: [
     {
       id: "arx-vingnum",
@@ -28,7 +28,7 @@ const WORLD_DATA = {
       tipo: "Fortaleza",
       icone: "🏰",
       coords:,
-      zoomMinimo: 0, // 0 = aparece sempre | 1 ou 2 = só aparece ao dar zoom
+      zoomMinimo: 0,
       regiao: "Frondavallis",
       governante: "Casa Vingnum",
       descricao: "A grande fortaleza que guarda o coração de Frondavallis e controla o acesso ao estreito sul."
@@ -39,7 +39,7 @@ const WORLD_DATA = {
       tipo: "Vilarejo",
       icone: "🏘️",
       coords:,
-      zoomMinimo: 1, // Só aparece quando aproximar o mapa
+      zoomMinimo: 1,
       regiao: "Costa de Frondavallis",
       governante: "Conselho Local",
       descricao: "Vilarejo costeiro na fronteira oeste, ponto de partida de viajantes e pescadores."
@@ -57,18 +57,16 @@ const WORLD_DATA = {
     }
   ],
 
-  // Wiki: Casas Nobres
   casas: [
     {
       nome: "Casa Vingnum",
       lema: "Raízes Profundas, Muros Eternos",
       sede: "Arx Vingnum",
-      localId: "arx-vingnum", // Link direto para pular para o mapa!
+      localId: "arx-vingnum",
       descricao: "Antiga linhagem guardiã das terras verdes de Frondavallis."
     }
   ],
 
-  // Wiki: Armas Lendárias e Relíquias
   armas: [
     {
       nome: "Lâmina das Marés",
@@ -79,7 +77,6 @@ const WORLD_DATA = {
     }
   ],
 
-  // Wiki: Sistema de Magia
   magias: [
     {
       nome: "Tecelagem de Seiva",
