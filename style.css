@@ -188,3 +188,32 @@ main { flex: 1; position: relative; overflow: hidden; }
   border-radius: 3px;
 }
 .card button:hover { background: var(--gold); color: var(--bg); }
+
+.editor-tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tool-btn {
+  background: #26221d;
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 5px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.82rem;
+}
+
+.tool-btn:hover { border-color: var(--gold); }
+.tool-btn.active {
+  background: var(--gold);
+  color: var(--bg);
+  font-weight: bold;
+}
+.tool-btn.hidden { display: none; }
+
+
+
+
