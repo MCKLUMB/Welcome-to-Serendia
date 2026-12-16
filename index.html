@@ -16,13 +16,19 @@
       <button class="tab-btn" data-view="armas">Armas & Relíquias</button>
       <button class="tab-btn" data-view="magias">Magias</button>
     </nav>
-    <div class="coord-helper" title="Clique no mapa para copiar coordenadas">
-      Coord: <span id="coord-display">[0, 0]</span>
+
+    <div class="editor-tools">
+      <button id="toggle-poly-mode" class="tool-btn" title="Clique no mapa para traçar fronteiras">✏️ Desenhar Região</button>
+      <button id="undo-poly" class="tool-btn hidden">↩ Desfazer</button>
+      <button id="copy-poly" class="tool-btn hidden">📋 Copiar Polígono</button>
+      <button id="clear-poly" class="tool-btn hidden">🗑️ Limpar</button>
+      <span class="coord-helper" title="Clique no mapa para copiar coordenadas">
+        Coord: <span id="coord-display">[0, 0]</span>
+      </span>
     </div>
   </header>
 
   <main>
-    <!-- TELA DO MAPA -->
     <section id="view-mapa" class="view active">
       <div id="map"></div>
       <aside id="info-drawer" class="drawer hidden">
@@ -34,7 +40,6 @@
       </aside>
     </section>
 
-    <!-- TELA DA WIKI (CASAS, ARMAS, MAGIAS) -->
     <section id="view-wiki" class="view">
       <div class="wiki-container">
         <div class="wiki-header">
