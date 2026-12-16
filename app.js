@@ -1,7 +1,6 @@
 const { width, height, imageUrl } = WORLD_DATA.mapConfig;
 const bounds = [[0, 0], [height, width]];
 
-// Inicializa o mapa sem distorção geográfica (CRS.Simple)
 const map = L.map("map", {
   crs: L.CRS.Simple,
   minZoom: -1,
@@ -12,17 +11,91 @@ const map = L.map("map", {
 L.imageOverlay(imageUrl, bounds).addTo(map);
 map.fitBounds(bounds);
 
-// Mostra e copia coordenadas ao clicar no mapa (facilita muito adicionar novos locais!)
+// --- GERADOR DE POLÍGONOS & COORDENADAS ---
+let modoPoligono = false;
+let pontosPoligono = [];
+let poligonoPreview = null;
+let marcadoresVertices = [];
+
+const btnTogglePoly = document.getElementById("toggle-poly-mode");
+const btnUndoPoly = document.getElementById("undo-poly");
+const btnCopyPoly = document.getElementById("copy-poly");
+const btnClearPoly = document.getElementById("clear-poly");
 const coordDisplay = document.getElementById("coord-display");
+
+function atualizarDesenhoPoligono() {
+  if (poligonoPreview) map.removeLayer(poligonoPreview);
+  marcadoresVertices.forEach((m) => map.removeLayer(m));
+  marcadoresVertices = [];
+
+  if (pontosPoligono.length > 0) {
+    poligonoPreview = L.polygon(pontosPoligono, {
+      color: "#ff5252",
+      weight: 2,
+      dashArray: "5, 5",
+      fillOpacity: 0.25
+    }).addTo(map);
+
+    pontosPoligono.forEach((pt, idx) => {
+      const dot = L.circleMarker(pt, {
+        radius: 5,
+        color: "#ff5252",
+        fillColor: "#fff",
+        fillOpacity: 1
+      }).addTo(map);
+      dot.bindTooltip(`Ponto ${idx + 1}: [${pt[0]}, ${pt[1]}]`);
+      marcadoresVertices.push(dot);
+    });
+  }
+}
+
+btnTogglePoly.addEventListener("click", () => {
+  modoPoligono = !modoPoligono;
+  btnTogglePoly.classList.toggle("active", modoPoligono);
+  btnTogglePoly.textContent = modoPoligono ? "✏️ Desenhando..." : "✏️ Desenhar Região";
+  btnUndoPoly.classList.toggle("hidden", !modoPoligono);
+  btnCopyPoly.classList.toggle("hidden", !modoPoligono);
+  btnClearPoly.classList.toggle("hidden", !modoPoligono);
+  document.getElementById("map").style.cursor = modoPoligono ? "crosshair" : "";
+});
+
+btnUndoPoly.addEventListener("click", () => {
+  pontosPoligono.pop();
+  atualizarDesenhoPoligono();
+});
+
+btnClearPoly.addEventListener("click", () => {
+  pontosPoligono = [];
+  atualizarDesenhoPoligono();
+});
+
+btnCopyPoly.addEventListener("click", () => {
+  if (pontosPoligono.length < 3) {
+    alert("Marque pelo menos 3 pontos no mapa para formar uma região.");
+    return;
+  }
+  const formatado = JSON.stringify(pontosPoligono);
+  navigator.clipboard?.writeText(formatado);
+  const textoOriginal = btnCopyPoly.textContent;
+  btnCopyPoly.textContent = "✅ Copiado!";
+  setTimeout(() => (btnCopyPoly.textContent = textoOriginal), 1800);
+});
+
 map.on("click", (e) => {
   const y = Math.round(e.latlng.lat);
   const x = Math.round(e.latlng.lng);
   const text = `[${y}, ${x}]`;
   coordDisplay.textContent = text;
-  navigator.clipboard?.writeText(text);
+
+  if (modoPoligono) {
+    pontosPoligono.push([y, x]);
+    atualizarDesenhoPoligono();
+  } else {
+    navigator.clipboard?.writeText(text);
+  }
 });
 
-// Painel Lateral
+// --- PAINEL LATERAL ---
 const drawer = document.getElementById("info-drawer");
 document.getElementById("close-drawer").onclick = () => drawer.classList.add("hidden");
 
@@ -34,7 +107,7 @@ function abrirPainel({ tag, titulo, meta, descricao }) {
   drawer.classList.remove("hidden");
 }
 
-// Camadas separadas por tipo para filtro no canto do mapa
+// --- CAMADAS E MARCADORES ---
 const camadas = {
   "Regiões": L.layerGroup().addTo(map),
   "Fortalezas & Castelos": L.layerGroup().addTo(map),
@@ -42,7 +115,6 @@ const camadas = {
   "Outros": L.layerGroup().addTo(map)
 };
 
-// Desenha Regiões (Polígonos)
 WORLD_DATA.regioes.forEach((reg) => {
   const poly = L.polygon(reg.poligono, {
     color: reg.cor,
@@ -51,6 +123,7 @@ WORLD_DATA.regioes.forEach((reg) => {
   }).addTo(camadas["Regiões"]);
 
   poly.on("click", (e) => {
+    if (modoPoligono) return;
     L.DomEvent.stopPropagation(e);
     abrirPainel({
       tag: "Região",
@@ -61,7 +134,6 @@ WORLD_DATA.regioes.forEach((reg) => {
   });
 });
 
-// Cria Marcadores
 const marcadores = [];
 WORLD_DATA.locais.forEach((loc) => {
   const icon = L.divIcon({
@@ -74,6 +146,7 @@ WORLD_DATA.locais.forEach((loc) => {
   const marker = L.marker(loc.coords, { icon });
   marker.bindTooltip(loc.nome, { direction: "top", offset: [0, -10] });
   marker.on("click", (e) => {
+    if (modoPoligono) return;
     L.DomEvent.stopPropagation(e);
     abrirPainel({
       tag: loc.tipo,
@@ -90,7 +163,6 @@ WORLD_DATA.locais.forEach((loc) => {
   marcadores.push({ marker, grupo, zoomMinimo: loc.zoomMinimo ?? 0, data: loc });
 });
 
-// Controle de visibilidade por nível de Zoom (Regiões -> Cidades -> Vilarejos)
 function atualizarVisibilidadeZoom() {
   const zoomAtual = map.getZoom();
   marcadores.forEach(({ marker, grupo, zoomMinimo }) => {
@@ -106,7 +178,7 @@ atualizarVisibilidadeZoom();
 
 L.control.layers(null, camadas, { collapsed: false }).addTo(map);
 
-// Navegação entre Mapa e Wiki
+// --- NAVEGAÇÃO ENTRE MAPA E WIKI ---
 const tabs = document.querySelectorAll(".tab-btn");
 const viewMapa = document.getElementById("view-mapa");
 const viewWiki = document.getElementById("view-wiki");
