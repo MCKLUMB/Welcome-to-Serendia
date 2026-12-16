@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Atlas & Crônicas do Continente</title>
+  <link rel="stylesheet" href="https://unpkg.com" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>Atlas do Continente</h1>
+    <nav class="tabs">
+      <button class="tab-btn active" data-view="mapa">Mapa Interativo</button>
+      <button class="tab-btn" data-view="casas">Casas Nobres</button>
+      <button class="tab-btn" data-view="armas">Armas & Relíquias</button>
+      <button class="tab-btn" data-view="magias">Magias</button>
+    </nav>
+    <div class="coord-helper" title="Clique no mapa para copiar coordenadas">
+      Coord: <span id="coord-display">[0, 0]</span>
+    </div>
+  </header>
+
+  <main>
+    <!-- TELA DO MAPA -->
+    <section id="view-mapa" class="view active">
+      <div id="map"></div>
+      <aside id="info-drawer" class="drawer hidden">
+        <button id="close-drawer" aria-label="Fechar">×</button>
+        <span id="drawer-tag" class="tag"></span>
+        <h2 id="drawer-title"></h2>
+        <p id="drawer-meta" class="meta"></p>
+        <div id="drawer-body"></div>
+      </aside>
+    </section>
+
+    <!-- TELA DA WIKI (CASAS, ARMAS, MAGIAS) -->
+    <section id="view-wiki" class="view">
+      <div class="wiki-container">
+        <div class="wiki-header">
+          <h2 id="wiki-title"></h2>
+          <input type="text" id="wiki-search" placeholder="Filtrar por nome, região ou palavra-chave..." />
+        </div>
+        <div id="wiki-grid" class="wiki-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://unpkg.com"></script>
+  <script src="dados.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
